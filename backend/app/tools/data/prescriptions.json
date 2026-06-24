@@ -1,0 +1,27 @@
+{
+  "RX1001": {
+    "reference": "RX1001",
+    "patient_first_name": "Sam",
+    "items": ["Atorvastatin 20mg tablets", "Ramipril 5mg capsules"],
+    "status": "ready",
+    "ready_since": "today",
+    "branch": "High Street",
+    "collect_by": "6pm Friday"
+  },
+  "RX1002": {
+    "reference": "RX1002",
+    "patient_first_name": "Sam",
+    "items": ["Salbutamol 100mcg inhaler"],
+    "status": "in_progress",
+    "eta": "tomorrow by 2pm",
+    "branch": "High Street"
+  },
+  "RX1003": {
+    "reference": "RX1003",
+    "patient_first_name": "Sam",
+    "items": ["Levothyroxine 50mcg tablets"],
+    "status": "awaiting_gp",
+    "note": "We have requested this from your GP and are waiting for it to be approved.",
+    "branch": "High Street"
+  }
+}

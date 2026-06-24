@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Pharos - admin dashboard</title>
+<link rel="icon" href="https://pharos.oggagan.co.in/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{--bg:#050a07;--panel:#081410;--text:#e9f5ee;--muted:#96ad9f;--green:#2ee686;--teal:#29d7d0;--blue:#46b6f7;--glass:rgba(255,255,255,.045);--glass-2:rgba(255,255,255,.07);--border:rgba(255,255,255,.10);--border-2:rgba(46,230,134,.30)}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:15px}
+  h1,h2,h3,.brand{font-family:"Space Grotesk",sans-serif;margin:0}
+  a{color:var(--green)}button{font-family:inherit;cursor:pointer}
+  .grad{background:linear-gradient(100deg,var(--green),var(--teal) 55%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--green),var(--teal));display:grid;place-items:center}
+  header{display:flex;align-items:center;gap:14px;padding:14px 24px;border-bottom:1px solid var(--border);background:rgba(5,10,7,.6);position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+  header .brand{font-weight:700;font-size:1.2rem}
+  .tabs{display:flex;gap:4px;margin-left:18px}
+  .tab{background:transparent;border:1px solid transparent;color:var(--muted);border-radius:9px;padding:8px 14px;font-weight:600;font-size:.9rem}
+  .tab.on{background:var(--glass-2);color:var(--text);border-color:var(--border)}
+  .tab:hover{color:var(--text)}
+  .sp{margin-left:auto;display:flex;gap:10px;align-items:center}
+  .btn{border:1px solid var(--border);background:var(--glass);color:var(--text);border-radius:10px;padding:8px 14px;font-weight:600;font-size:.9rem}
+  .btn:hover{border-color:var(--border-2)}
+  .btn.primary{background:linear-gradient(135deg,var(--green),var(--teal));color:#042016;border:0}
+  .btn.danger{border-color:rgba(255,139,139,.4);color:#ff8b8b}
+  a.btn{text-decoration:none;display:inline-flex;align-items:center}
+  .filters .btn{margin-left:auto}
+  .wrap{max-width:1300px;margin:0 auto;padding:22px 24px}
+  .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+  .card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:16px}
+  .card .n{font-family:"Space Grotesk";font-weight:700;font-size:1.9rem;line-height:1}
+  .card .l{color:var(--muted);font-size:.82rem;margin-top:6px}
+  .charts{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:900px){.charts{grid-template-columns:1fr}}
+  .panel{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:16px}
+  .panel h3{font-size:.72rem;margin-bottom:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+  .grid2{display:grid;grid-template-columns:1.15fr 1.35fr;gap:14px;margin-top:14px}
+  @media(max-width:980px){.grid2{grid-template-columns:1fr}}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .filters input,.filters select{padding:9px 12px;border:1px solid var(--border);background:var(--glass);color:var(--text);border-radius:10px;font:inherit;font-size:.88rem}
+  .filters input{flex:1;min-width:180px}
+  .filters input:focus,.filters select:focus{outline:none;border-color:var(--green)}
+  table{width:100%;border-collapse:collapse;font-size:.86rem}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}
+  tbody tr{cursor:pointer}tbody tr:hover{background:var(--glass-2)}
+  .tag{font-size:.68rem;border:1px solid var(--border);border-radius:999px;padding:2px 8px;color:var(--muted);white-space:nowrap}
+  .tag.new{color:var(--blue);border-color:rgba(70,182,247,.4)}
+  .tag.in_progress{color:#ffb65c;border-color:rgba(255,182,92,.4)}
+  .tag.done{color:var(--green);border-color:var(--border-2)}
+  .tag.pos{color:var(--green)}.tag.neg{color:#ff8b8b}.tag.neu{color:var(--muted)}
+  .score{font-family:"Space Grotesk";font-weight:700}
+  .sub{color:var(--muted);font-size:.8rem;margin-bottom:12px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.88rem;margin:8px 0 14px}
+  .kv .k{color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+  .chip{background:var(--glass-2);border:1px solid var(--border);border-radius:8px;padding:4px 9px;font-size:.8rem}
+  .transcript{max-height:340px;overflow-y:auto;border-top:1px solid var(--border);padding-top:10px}
+  .t-msg{margin:8px 0;display:flex;gap:8px}
+  .t-msg .who{font-size:.7rem;color:var(--muted);width:62px;flex:none;padding-top:3px;text-transform:capitalize}
+  .t-bubble{background:var(--glass-2);border:1px solid var(--border);border-radius:10px;padding:8px 11px;font-size:.86rem;line-height:1.5;white-space:pre-wrap}
+  .t-msg.user .t-bubble{background:rgba(46,230,134,.10)}
+  .insight{font-size:.88rem;margin:5px 0;padding-left:16px;position:relative}
+  .insight::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .worknote{margin:6px 0 14px;background:var(--glass-2);border:1px solid var(--border);border-radius:12px;padding:14px}
+  .worknote h3{margin-bottom:10px}
+  .worknote textarea{width:100%;min-height:64px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px;font:inherit;font-size:.88rem;resize:vertical}
+  .worknote .row{display:flex;gap:10px;align-items:center;margin-top:10px}
+  .worknote select{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:8px 10px;font:inherit}
+  .saved{color:var(--green);font-size:.8rem}
+  .empty{color:var(--muted);padding:30px;text-align:center}
+  .gate{max-width:380px;margin:14vh auto;text-align:center}
+  .gate input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--glass);color:var(--text);font:inherit;margin:12px 0}
+  .gate .btn{width:100%;background:linear-gradient(135deg,var(--green),var(--teal));color:#042016;border:0}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+  "use strict";
+  const API=location.protocol==="file:"?"http://127.0.0.1:8000":"";
+  const app=document.getElementById("app");
+  const params=new URLSearchParams(location.search);
+  let key=params.get("key")||localStorage.getItem("pharos_admin_key")||"";
+  if(params.get("key"))localStorage.setItem("pharos_admin_key",key);
+  let M={},CONVS=[],APPTS=[],tab="overview",charts={},fSearch="",fStatus="",fType="";
+
+  function gate(msg){
+    app.innerHTML='<div class="gate"><span class="mark" style="margin:0 auto 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><g stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M9.85 14.16a3.05 3.05 0 0 1 4.31-4.31"></path><path d="M7.88 16.13a5.81 5.81 0 0 1 8.25-8.25"></path><path d="M5.91 18.1a8.58 8.58 0 0 1 12.19-12.19"></path></g><circle cx="12" cy="16.7" r="1.7" fill="#fff"></circle></svg></span><h1>Pharos <span class="grad">Admin</span></h1><p style="color:var(--muted)">'+(msg||"Enter your admin key to continue.")+'</p><input id="k" type="password" placeholder="Admin key"><button class="btn" id="go">Open dashboard</button></div>';
+    document.getElementById("go").onclick=function(){key=document.getElementById("k").value.trim();localStorage.setItem("pharos_admin_key",key);load();};
+    document.getElementById("k").addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("go").click();});
+  }
+  async function api(path,opts){var u=API+path+(path.includes("?")?"&":"?")+"key="+encodeURIComponent(key);var r=await fetch(u,opts);if(r.status===401)throw new Error("401");if(!r.ok)throw new Error(r.status);return r.json();}
+  function esc(s){return (s==null?"":String(s)).replace(/[&<>]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m];});}
+  function ago(ts){var d=Math.max(0,Date.now()/1000-ts);if(d<60)return"just now";if(d<3600)return Math.floor(d/60)+"m ago";if(d<86400)return Math.floor(d/3600)+"h ago";return Math.floor(d/86400)+"d ago";}
+
+  async function load(){
+    if(!key)return gate();
+    try{M=await api("/api/admin/metrics");CONVS=(await api("/api/admin/conversations")).conversations;APPTS=(await api("/api/admin/appointments")).appointments;}
+    catch(e){return gate(e.message==="401"?"That key was rejected. Try again.":"Could not load. Check the key.");}
+    shell();render();
+  }
+  function shell(){
+    app.innerHTML=
+      '<header><span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><g stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M9.85 14.16a3.05 3.05 0 0 1 4.31-4.31"></path><path d="M7.88 16.13a5.81 5.81 0 0 1 8.25-8.25"></path><path d="M5.91 18.1a8.58 8.58 0 0 1 12.19-12.19"></path></g><circle cx="12" cy="16.7" r="1.7" fill="#fff"></circle></svg></span>'
+      +'<span class="brand">Pharos <span class="grad">Admin</span></span>'
+      +'<div class="tabs">'+["overview","conversations","appointments"].map(function(t){return '<button class="tab" data-t="'+t+'">'+t[0].toUpperCase()+t.slice(1)+'</button>';}).join("")+'</div>'
+      +'<div class="sp"><button class="btn" id="refresh">Refresh</button></div></header><div class="wrap" id="view"></div>';
+    document.getElementById("refresh").onclick=load;
+    app.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){tab=b.dataset.t;render();};});
+  }
+  function render(){
+    app.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.t===tab);});
+    var v=document.getElementById("view");
+    if(tab==="overview")overview(v);
+    else if(tab==="conversations")conversations(v);
+    else appointments(v);
+  }
+  function card(n,l){return '<div class="card"><div class="n">'+esc(n)+'</div><div class="l">'+esc(l)+'</div></div>';}
+  function csvUrl(t){return API+"/api/admin/export.csv?type="+t+"&key="+encodeURIComponent(key);}
+
+  function overview(v){
+    v.innerHTML='<div class="cards">'+card(M.total,"Conversations")+card(M.completed,"Requests recorded")+card(M.completion_rate+"%","Completion rate")+card(M.avg_score==null?"-":M.avg_score,"Avg score")+card(M.escalated,"Escalated")+'</div>'
+      +'<div class="charts"><div class="panel"><h3>Conversations per day</h3><canvas id="cDay" height="120"></canvas></div><div class="panel"><h3>By request type</h3><canvas id="cFlow" height="160"></canvas></div><div class="panel"><h3>Sentiment</h3><canvas id="cSent" height="160"></canvas></div></div>';
+    drawCharts();
+  }
+
+  function conversations(v){
+    var types=Array.from(new Set(CONVS.map(function(c){return c.request_type||c.flow||"chat";}))).filter(Boolean);
+    v.innerHTML='<div class="filters"><input id="fSearch" placeholder="Search name, email, phone or reference..." value="'+esc(fSearch)+'">'
+      +'<select id="fStatus"><option value="">All statuses</option>'+["new","in_progress","done"].map(function(s){return '<option value="'+s+'"'+(fStatus===s?" selected":"")+'>'+s.replace("_"," ")+'</option>';}).join("")+'</select>'
+      +'<select id="fType"><option value="">All types</option>'+types.map(function(t){return '<option'+(fType===t?" selected":"")+'>'+esc(t)+'</option>';}).join("")+'</select>'
+      +'<a class="btn" href="'+csvUrl("conversations")+'">Export CSV</a></div>'
+      +'<div class="grid2"><div class="panel"><div id="list"></div></div><div class="panel" id="detail"><div class="empty">Select a conversation to see the transcript, summary and add notes.</div></div></div>';
+    document.getElementById("fSearch").addEventListener("input",function(e){fSearch=e.target.value;listConvs();});
+    document.getElementById("fStatus").addEventListener("change",function(e){fStatus=e.target.value;listConvs();});
+    document.getElementById("fType").addEventListener("change",function(e){fType=e.target.value;listConvs();});
+    listConvs();
+  }
+  function filtered(){
+    var q=fSearch.trim().toLowerCase();
+    return CONVS.filter(function(c){
+      if(fStatus&&(c.admin_status||"new")!==fStatus)return false;
+      if(fType&&(c.request_type||c.flow||"chat")!==fType)return false;
+      if(q){var hay=((c.name||"")+" "+(c.user_email||"")+" "+(c.phone||"")+" "+(c.reference||"")+" "+(c.summary||"")).toLowerCase();if(hay.indexOf(q)<0)return false;}
+      return true;
+    });
+  }
+  function listConvs(){
+    var el=document.getElementById("list");var rows=filtered();
+    if(!rows.length){el.innerHTML='<div class="empty">No conversations match.</div>';return;}
+    var h='<table><thead><tr><th>When</th><th>Type</th><th>Name</th><th>Work status</th><th>Score</th></tr></thead><tbody>';
+    rows.forEach(function(c){var ws=c.admin_status||"new";h+='<tr data-id="'+esc(c.session_id)+'"><td>'+ago(c.updated_at)+'</td><td>'+esc(c.request_type||c.flow||"chat")+'</td><td>'+esc(c.name||c.user_email||"-")+'</td><td><span class="tag '+ws+'">'+esc(ws.replace("_"," "))+'</span></td><td class="score">'+(c.score==null?"-":c.score)+'</td></tr>';});
+    h+='</tbody></table>';el.innerHTML=h;
+    el.querySelectorAll("tr[data-id]").forEach(function(tr){tr.onclick=function(){openConv(tr.dataset.id);};});
+  }
+  async function openConv(id){
+    var d=document.getElementById("detail");d.innerHTML='<div class="empty">Loading...</div>';
+    var c;try{c=await api("/api/admin/conversation/"+encodeURIComponent(id));}catch(e){d.innerHTML='<div class="empty">Could not load.</div>';return;}
+    var it=c.intake||{},sent=c.sentiment||"neutral",sc=sent==="positive"?"pos":sent==="negative"?"neg":"neu",ws=c.admin_status||"new";
+    var h='<h2 style="font-size:1.1rem">'+esc(c.request_type||"Conversation")+'</h2><div class="sub">'+esc(c.reference||"")+(c.score!=null?' · score <span class="score">'+c.score+'</span>':'')+' · <span class="tag '+sc+'">'+esc(sent)+'</span>'+(c.user_email?' · '+esc(c.user_email):'')+'</div>';
+    h+='<div class="worknote"><h3>Work / paperwork</h3><textarea id="admNote" placeholder="Add a note, action taken, or paperwork detail...">'+esc(c.admin_note||"")+'</textarea><div class="row"><label style="color:var(--muted);font-size:.82rem">Status</label><select id="admStatus">'+["new","in_progress","done"].map(function(s){return '<option value="'+s+'"'+(ws===s?" selected":"")+'>'+s.replace("_"," ")+'</option>';}).join("")+'</select><button class="btn primary" id="admSave">Save</button><span class="saved hide" id="admSaved">Saved</span><button class="btn danger" id="admDel" style="margin-left:auto">Delete</button></div></div>';
+    if(c.summary)h+='<div class="panel" style="background:var(--glass-2);margin-bottom:12px"><h3>AI summary</h3>'+esc(c.summary)+'</div>';
+    h+='<div class="kv">';
+    [["Name",it.full_name],["Date of birth",it.dob?it.dob+(it.age?" (age "+it.age+")":""):""],["Phone",it.phone],["Address",it.address],["Request",it.detail],["Appointment",it.slot],["Preferred time",it.preferred_time]].forEach(function(p){if(p[1])h+='<div class="k">'+p[0]+'</div><div>'+esc(p[1])+'</div>';});
+    h+='</div>';
+    if((c.insights||[]).length){h+='<h3 style="color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:.72rem">Insights</h3>';c.insights.forEach(function(x){h+='<div class="insight">'+esc(x)+'</div>';});}
+    if((c.next_steps||[]).length){h+='<h3 style="color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:.72rem;margin-top:10px">Next steps</h3><div class="chips">';c.next_steps.forEach(function(x){h+='<span class="chip">'+esc(x)+'</span>';});h+='</div>';}
+    h+='<h3 style="color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:.72rem;margin-top:12px">Transcript</h3><div class="transcript">';
+    (c.transcript||[]).forEach(function(t){h+='<div class="t-msg '+(t.role==="user"?"user":"")+'"><div class="who">'+esc(t.role)+'</div><div class="t-bubble">'+esc(t.content)+'</div></div>';});
+    h+='</div>';
+    d.innerHTML=h;
+    document.getElementById("admSave").onclick=function(){saveNote(id);};
+    document.getElementById("admDel").onclick=function(){deleteConv(id);};
+  }
+  async function deleteConv(id){
+    if(!window.confirm("Delete this conversation (and any linked appointment) permanently? This cannot be undone."))return;
+    try{await api("/api/admin/conversation/"+encodeURIComponent(id)+"/delete",{method:"POST"});}catch(e){return;}
+    CONVS=CONVS.filter(function(c){return c.session_id!==id;});
+    APPTS=APPTS.filter(function(a){return a.session_id!==id;});
+    document.getElementById("detail").innerHTML='<div class="empty">Conversation deleted.</div>';
+    listConvs();
+  }
+  async function saveNote(id){
+    var note=document.getElementById("admNote").value,status=document.getElementById("admStatus").value;
+    try{await api("/api/admin/conversation/"+encodeURIComponent(id)+"/update",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({note:note,status:status})});}
+    catch(e){return;}
+    var row=CONVS.find(function(c){return c.session_id===id;});if(row){row.admin_status=status;row.admin_note=note;}
+    var s=document.getElementById("admSaved");s.classList.remove("hide");setTimeout(function(){s.classList.add("hide");},1500);
+    listConvs();
+  }
+
+  function appointments(v){
+    if(!APPTS.length){v.innerHTML='<div class="panel"><div class="empty">No appointments booked yet. Book one in the demo to see it here.</div></div>';return;}
+    var h='<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><h3 style="margin:0">Booked appointments ('+APPTS.length+')</h3><a class="btn" href="'+csvUrl("appointments")+'">Export CSV</a></div><table><thead><tr><th>When booked</th><th>Type</th><th>Name</th><th>DOB</th><th>Phone</th><th>Slot</th><th>For</th><th>Ref</th></tr></thead><tbody>';
+    APPTS.forEach(function(a){h+='<tr><td>'+ago(a.created_at)+'</td><td>'+esc(a.kind)+'</td><td>'+esc(a.name)+'</td><td>'+esc(a.dob)+'</td><td>'+esc(a.phone)+'</td><td>'+esc(a.slot)+'</td><td>'+esc(a.detail)+'</td><td>'+esc(a.reference)+'</td></tr>';});
+    h+='</tbody></table></div>';v.innerHTML=h;
+  }
+
+  function drawCharts(){
+    Object.values(charts).forEach(function(c){c&&c.destroy();});charts={};
+    Chart.defaults.color="#96ad9f";Chart.defaults.font.family="Hanken Grotesk";Chart.defaults.borderColor="rgba(255,255,255,.08)";
+    var day=M.by_day||[];
+    charts.day=new Chart(document.getElementById("cDay"),{type:"line",data:{labels:day.map(function(d){return d.d.slice(5);}),datasets:[{data:day.map(function(d){return d.n;}),borderColor:"#2ee686",backgroundColor:"rgba(46,230,134,.15)",fill:true,tension:.35,pointRadius:2}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+    var fl=M.by_flow||[],pal=["#2ee686","#29d7d0","#46b6f7","#8b7bff","#ffb65c","#ff8b8b","#5cd6a8"];
+    charts.flow=new Chart(document.getElementById("cFlow"),{type:"doughnut",data:{labels:fl.map(function(f){return f.k;}),datasets:[{data:fl.map(function(f){return f.n;}),backgroundColor:pal,borderWidth:0}]},options:{plugins:{legend:{position:"bottom",labels:{boxWidth:10,font:{size:10}}}}}});
+    var se=M.by_sentiment||[],scol={positive:"#2ee686",neutral:"#96ad9f",negative:"#ff8b8b",unknown:"#3a4a42"};
+    charts.sent=new Chart(document.getElementById("cSent"),{type:"doughnut",data:{labels:se.map(function(s){return s.s;}),datasets:[{data:se.map(function(s){return s.n;}),backgroundColor:se.map(function(s){return scol[s.s]||"#3a4a42";}),borderWidth:0}]},options:{plugins:{legend:{position:"bottom",labels:{boxWidth:10,font:{size:10}}}}}});
+  }
+  load();
+})();
+</script>
+</body>
+</html>

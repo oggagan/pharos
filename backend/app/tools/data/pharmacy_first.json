@@ -1,0 +1,23 @@
+[
+  { "key": "sinusitis", "name": "Sinusitis", "ages": "12 years and over", "min_age": 12, "max_age": null,
+    "about": "Acute sinusitis (a sinus infection).",
+    "what": "A pharmacist can assess you and, if appropriate, supply treatment without a GP appointment." },
+  { "key": "sore_throat", "name": "Sore throat", "ages": "5 years and over", "min_age": 5, "max_age": null,
+    "about": "Acute sore throat (acute pharyngitis).",
+    "what": "A pharmacist can assess your symptoms and supply treatment if it is suitable." },
+  { "key": "earache", "name": "Earache (acute otitis media)", "ages": "1 to 17 years", "min_age": 1, "max_age": 17,
+    "about": "Middle ear infection in children and young people.",
+    "what": "A pharmacist can assess the child and supply treatment if appropriate." },
+  { "key": "insect_bites", "name": "Infected insect bites", "ages": "1 year and over", "min_age": 1, "max_age": null,
+    "about": "An insect bite or sting that has become infected.",
+    "what": "A pharmacist can assess it and supply treatment if needed." },
+  { "key": "impetigo", "name": "Impetigo", "ages": "1 year and over", "min_age": 1, "max_age": null,
+    "about": "A common, contagious skin infection.",
+    "what": "A pharmacist can assess it and supply treatment if appropriate." },
+  { "key": "shingles", "name": "Shingles", "ages": "18 years and over", "min_age": 18, "max_age": null,
+    "about": "A painful rash caused by the chickenpox virus reactivating.",
+    "what": "A pharmacist can assess you and supply treatment if suitable." },
+  { "key": "uti", "name": "Uncomplicated urinary tract infection (UTI)", "ages": "women 16 to 64 years", "min_age": 16, "max_age": 64, "sex": "women",
+    "about": "A lower urinary tract infection in women aged 16 to 64.",
+    "what": "A pharmacist can assess you and supply treatment if appropriate." }
+]

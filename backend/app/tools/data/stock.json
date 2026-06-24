@@ -1,0 +1,11 @@
+{
+  "paracetamol": { "name": "Paracetamol 500mg (16 tablets)", "in_stock": true, "price": "0.79" },
+  "ibuprofen": { "name": "Ibuprofen 200mg (16 tablets)", "in_stock": true, "price": "0.85" },
+  "hayfever": { "name": "Cetirizine hayfever tablets (30)", "in_stock": true, "price": "2.49" },
+  "antihistamine": { "name": "Cetirizine hayfever tablets (30)", "in_stock": true, "price": "2.49" },
+  "covid test": { "name": "COVID-19 lateral flow test (pack of 5)", "in_stock": false, "price": "1.99", "note": "due back in on Thursday" },
+  "vitamin d": { "name": "Vitamin D 1000 IU (90 tablets)", "in_stock": true, "price": "3.99" },
+  "ibuprofen gel": { "name": "Ibuprofen 5% gel (30g)", "in_stock": true, "price": "3.20" },
+  "plasters": { "name": "Assorted fabric plasters (40)", "in_stock": true, "price": "1.50" },
+  "throat lozenges": { "name": "Honey & lemon throat lozenges", "in_stock": true, "price": "1.99" }
+}

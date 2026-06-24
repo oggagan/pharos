@@ -1,0 +1,22 @@
+{
+  "name": "High Street Pharmacy",
+  "address": "12 High Street, Townville, TV1 2AB",
+  "phone": "01234 567890",
+  "hours": {
+    "Monday": "9:00am - 6:00pm",
+    "Tuesday": "9:00am - 6:00pm",
+    "Wednesday": "9:00am - 6:00pm",
+    "Thursday": "9:00am - 6:00pm",
+    "Friday": "9:00am - 6:00pm",
+    "Saturday": "9:00am - 1:00pm",
+    "Sunday": "Closed"
+  },
+  "services": [
+    "NHS Pharmacy First",
+    "Repeat prescriptions and reminders",
+    "Flu vaccinations",
+    "Blood pressure checks",
+    "Travel health advice",
+    "Emergency contraception"
+  ]
+}
